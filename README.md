@@ -183,6 +183,92 @@ You should see your website
 <img width="714" height="249" alt="image" src="https://github.com/user-attachments/assets/df367f61-a916-4cc4-8731-a75f04d90e6e" />
 
 
+## 📂 Project-3 | Nginx As Load Balancer
+
+### 1️⃣ Clone the Application
+```bash
+git clone https://github.com/jaiswaladi246/static-site.git
+```
+
+---
+
+
+### 2️⃣ Setup Frontend
+```bash
+sudo mkdir -p /var/www/frontend
+sudo cp -r frontend/* /var/www/frontend/
+sudo chown -R www-data:www-data /var/www/frontend
+```
+
+### 3️⃣  Configure Nginx
+Go to the Nginx sites-available directory:
+```bash
+sudo vi /etc/nginx/sites-available/nginx-loadbalancer 
+```
+
+Add the following configuration:
+```nginx
+upstream backend_apis {
+ least_conn;
+ server 13.233.99.75:3001;
+ server 13.233.99.75:3002;
+}
+server {
+ listen 80;
+ server_name pratikgondkar.online;
+ root /var/www/frontend;
+ index index.html;
+ # Serve frontend (HTML, CSS, JS, etc.)
+ location / {
+ try_files $uri $uri/ =404;
+ }
+ # Proxy API requests to backend Node.js apps
+ location /api/ {
+ proxy_pass http://backend_apis;
+ proxy_http_version 1.1;
+ proxy_set_header Host $host;
+ proxy_set_header X-Real-IP $remote_addr;
+ proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+ }
+}
+```
+
+### 4️⃣ Backend setup
+In separate terminals, install dependencies and start backend servers:
+```bash
+cd backend1
+npm init -y
+npm install express
+node index.js
+```
+```bash
+cd backend2
+npm init -y
+npm install express
+node index.js
+```
+
+### 5️⃣ Enable site & reload nginx
+```bash
+sudo ln -s /etc/nginx/sites-available/nginx-loadbalancer /etc/nginx/sites-enabled/
+sudo nginx -t
+sudo systemctl reload nginx
+```
+
+### 🌐 Now Visit:
+```
+http://pratikgondkar.online
+```
+You should see your website
+<img width="1008" height="573" alt="image" src="https://github.com/user-attachments/assets/4ea11e04-e035-4903-b56d-4c907e550812" />
+<img width="1008" height="573" alt="image" src="https://github.com/user-attachments/assets/9b7e2b2d-5005-4af3-8477-30d7e5aebb81" />
+
+### Traffic Simulation
+Use Apache Benchmark (ab) tool to simulate load testing:
+<img width="675" height="725" alt="image" src="https://github.com/user-attachments/assets/fc63fc9c-fdc2-4c3a-9faf-c3225170d7cc" />
+<img width="553" height="745" alt="image" src="https://github.com/user-attachments/assets/56c8331a-7b39-4156-b513-55cc45ab4972" />
+<img width="556" height="869" alt="image" src="https://github.com/user-attachments/assets/f7e22da1-45cc-46eb-9fc4-940346befeff" />
+
 
 
 
