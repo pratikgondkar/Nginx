@@ -103,5 +103,6 @@ sudo systemctl reload nginx
 http://pratikgondkar.online
 ```
 You should see your website
-<img width="1914" height="940" alt="Screenshot from 2025-08-11 15-57-47" src="https://github.com/user-attachments/assets/e24ebf1d-a636-42e8-a581-2685edcceabe" />
+<img width="1914" height="940" alt="image" src="https://github.com/user-attachments/assets/8fd70201-c915-4dd5-946c-9cebd50c9673" />
+
 
