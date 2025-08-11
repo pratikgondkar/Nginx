@@ -38,7 +38,7 @@ to confirm installation.
 
 ### 1️⃣ Clone the Application
 ```bash
-git clone https://github.com/jaiswaladi246/static-site.git
+git clone -b static-site https://github.com/pratikgondkar/Nginx.git
 ```
 
 ---
@@ -109,7 +109,7 @@ You should see your website
 
 ### 1️⃣ Clone the Application
 ```bash
-git clone https://github.com/jaiswaladi246/static-site.git
+git clone -b reverse-proxy https://github.com/pratikgondkar/Nginx.git
 ```
 
 ---
@@ -187,7 +187,7 @@ You should see your website
 
 ### 1️⃣ Clone the Application
 ```bash
-git clone https://github.com/jaiswaladi246/static-site.git
+git clone -b load-balancer https://github.com/pratikgondkar/Nginx.git
 ```
 
 ---
