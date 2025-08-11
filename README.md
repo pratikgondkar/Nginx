@@ -105,4 +105,90 @@ http://pratikgondkar.online
 You should see your website
 <img width="1914" height="940" alt="image" src="https://github.com/user-attachments/assets/8fd70201-c915-4dd5-946c-9cebd50c9673" />
 
+## 📂 Project-2 | Nginx As a Reverse Proxy
+
+### 1️⃣ Clone the Application
+```bash
+git clone https://github.com/jaiswaladi246/static-site.git
+```
+
+---
+
+
+### 2️⃣ Setup Frontend
+```bash
+sudo mkdir -p /var/www/frontend
+sudo cp -r nginx-node-proxy/frontend/* /var/www/frontend/
+sudo chown -R www-data:www-data /var/www/frontend
+```
+
+### 3️⃣  Configure Nginx
+Go to the Nginx sites-available directory:
+```bash
+sudo vi /etc/nginx/sites-available/nginx-node-proxy 
+```
+
+Add the following configuration:
+```nginx
+server {
+ listen 80;
+ server_name pratikgondkar.online; # Use _ or your IP if no domain yet
+ root /var/www/frontend;
+ index index.html;
+ # Serve static files
+ location / {
+ try_files $uri $uri/ =404;
+ }
+ # Reverse proxy to Node.js API
+ location /api/ {
+ proxy_pass http://13.233.99.75:3000;
+ proxy_http_version 1.1;
+ proxy_set_header Host $host;
+ proxy_set_header X-Real-IP $remote_addr;
+ proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+ }
+ # WebSocket support
+ location /socket.io/ {
+ proxy_pass http://localhost:3000;
+ proxy_http_version 1.1;
+ proxy_set_header Upgrade $http_upgrade;
+ proxy_set_header Connection "upgrade";
+ proxy_set_header Host $host;
+ }
+}
+```
+
+### 4️⃣ Backend setup
+```bash
+cd nginx-node-proxy/backend
+npm init -y
+npm install express cors socket.io
+node index.js
+```
+
+### 5️⃣ Enable site & reload nginx
+```bash
+sudo ln -s /etc/nginx/sites-available/nginx-node-proxy /etc/nginx/sites-enabled/
+sudo nginx -t
+sudo systemctl reload nginx
+
+```
+
+### 🌐 Now Visit:
+```
+http://pratikgondkar.online
+```
+You should see your website
+<img width="1920" height="938" alt="image" src="https://github.com/user-attachments/assets/c8db292a-da32-46db-8a92-85f9ed96c25b" />
+<img width="714" height="249" alt="image" src="https://github.com/user-attachments/assets/df367f61-a916-4cc4-8731-a75f04d90e6e" />
+
+
+
+
+
+
+
+
+
+
 
